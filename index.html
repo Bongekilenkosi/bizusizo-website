@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIZUSIZO — Smart Healthcare Triage for South Africa</title>
+<meta name="description" content="BIZUSIZO connects South Africans to the right healthcare, in the right language, at the right time. WhatsApp-based triage in all 11 official languages.">
+<link rel="canonical" href="https://bizusizo.co.za/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bizusizo.co.za/">
+<meta property="og:title" content="BIZUSIZO — Smart Healthcare Triage for South Africa">
+<meta property="og:description" content="BIZUSIZO connects South Africans to the right healthcare, in the right language, at the right time. WhatsApp-based triage in all 11 official languages.">
+<meta property="og:site_name" content="BIZUSIZO">
+<meta property="og:locale" content="en_ZA">
+<meta property="og:image" content="https://bizusizo.co.za/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BIZUSIZO — Smart Healthcare Triage for South Africa">
+<meta name="twitter:description" content="BIZUSIZO connects South Africans to the right healthcare, in the right language, at the right time. WhatsApp-based triage in all 11 official languages.">
+<meta name="twitter:image" content="https://bizusizo.co.za/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal: #0C6E6B;
+  --teal-light: #E6F5F4;
+  --teal-dark: #064544;
+  --teal-deeper: #032E2D;
+  --amber: #D4873E;
+  --amber-light: #FDF3EA;
+  --amber-dark: #A8642B;
+  --red: #C0392B;
+  --red-light: #FCEAE8;
+  --orange: #E67E22;
+  --orange-light: #FEF3E8;
+  --yellow: #D4AC0D;
+  --yellow-light: #FEF9E7;
+  --blue: #1A5276;
+  --blue-light: #E8F0FE;
+  --sand: #FAF6F1;
+  --earth: #3D3229;
+  --earth-light: #5C4A3A;
+  --warm-gray: #6B5E54;
+  --warm-gray-light: #9A8E84;
+  --warm-bg: #FDFBF8;
+  --border: rgba(60,50,41,0.08);
+  --white: #FFFFFF;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --shadow-sm: 0 1px 3px rgba(60,50,41,0.06);
+  --shadow-md: 0 8px 30px rgba(60,50,41,0.08);
+  --shadow-lg: 0 20px 60px rgba(60,50,41,0.1);
+  --shadow-teal: 0 4px 20px rgba(12,110,107,0.2);
+  --transition: 0.3s ease;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--earth);background:var(--white);line-height:1.7;overflow-x:hidden;font-weight:400}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+
+.fade-up{animation:fadeUp 0.7s ease both}
+.delay-1{animation-delay:.1s!important}
+.delay-2{animation-delay:.2s!important}
+.delay-3{animation-delay:.3s!important}
+.delay-4{animation-delay:.4s!important}
+.delay-5{animation-delay:.5s!important}
+
+/* ========== NAV ========== */
+nav{position:fixed;top:0;width:100%;z-index:1000;padding:14px 0;transition:all .35s}
+nav.scrolled{background:rgba(253,251,248,0.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--border)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;transition:opacity var(--transition)}
+.logo:hover{opacity:.85}
+.logo-text{font-family:var(--font-body);font-weight:700;font-size:20px;letter-spacing:0.04em;color:var(--teal)}
+.logo-icon{width:36px;height:36px}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-links a{font-family:var(--font-body);font-size:14px;font-weight:500;color:var(--warm-gray);padding:7px 14px;border-radius:20px;transition:all var(--transition)}
+.nav-links a:hover{color:var(--teal);background:var(--teal-light)}
+.nav-links a.active{color:var(--teal);background:var(--teal-light)}
+.nav-cta{background:var(--teal)!important;color:white!important;padding:9px 22px!important;font-weight:600!important;box-shadow:var(--shadow-teal);transition:transform var(--transition),box-shadow var(--transition)!important}
+.nav-cta:hover{transform:translateY(-1px)!important;box-shadow:0 6px 24px rgba(12,110,107,0.3)!important}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;width:36px;height:36px;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--earth);border-radius:2px;transition:all .3s}
+.nav-toggle.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.nav-toggle.open span:nth-child(2){opacity:0}
+.nav-toggle.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+/* ========== SHARED ========== */
+.container{max-width:1200px;margin:0 auto;padding:0 32px}
+.container-narrow{max-width:800px;margin:0 auto;padding:0 32px}
+.section{padding:100px 0}
+.section-label{font-family:var(--font-body);font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+.section-title{font-family:var(--font-display);font-weight:400;font-size:clamp(28px,3.5vw,46px);line-height:1.15;margin-bottom:16px;color:var(--earth)}
+.section-title em{font-style:italic;color:var(--teal)}
+.section-desc{font-size:16px;color:var(--warm-gray);max-width:560px;margin-bottom:48px;line-height:1.75}
+.btn{font-family:var(--font-body);font-weight:600;font-size:14px;padding:13px 28px;border-radius:var(--radius-lg);display:inline-flex;align-items:center;gap:8px;transition:all var(--transition);border:none;cursor:pointer;letter-spacing:0.01em}
+.btn-primary{background:var(--teal);color:white;box-shadow:var(--shadow-teal)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(12,110,107,0.3);background:#0A5F5C}
+.btn-outline{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+.btn-outline:hover{background:var(--teal);color:white}
+.btn-white{background:white;color:var(--teal);font-weight:700}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.12)}
+.btn-amber{background:var(--amber);color:white}
+.btn-amber:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,135,62,0.3)}
+.btn-sm{padding:10px 20px;font-size:13px}
+.page{display:block}
+.page{animation:fadeIn .3s ease}
+
+/* ========== HERO ========== */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;background:var(--warm-bg)}
+.hero::before{content:'';position:absolute;top:-30%;right:-15%;width:700px;height:700px;background:radial-gradient(circle,rgba(12,110,107,0.04) 0%,transparent 70%);border-radius:50%}
+.hero::after{content:'';position:absolute;bottom:-20%;left:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(212,135,62,0.04) 0%,transparent 70%);border-radius:50%}
+.hero-inner{max-width:1200px;margin:0 auto;padding:120px 32px 80px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--teal-light);border:1px solid rgba(12,110,107,0.12);padding:6px 16px;border-radius:24px;font-family:var(--font-body);font-size:12px;font-weight:600;color:var(--teal);margin-bottom:24px;letter-spacing:0.02em}
+.hero-badge .dot{width:7px;height:7px;background:var(--teal);border-radius:50%;animation:pulse 2s infinite}
+.hero h1{font-family:var(--font-display);font-size:clamp(38px,5.2vw,62px);font-weight:400;line-height:1.05;color:var(--earth);margin-bottom:24px}
+.hero h1 em{font-style:italic;color:var(--teal)}
+.hero p.lead{font-size:17px;color:var(--warm-gray);max-width:480px;margin-bottom:36px;line-height:1.75}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.phone-mockup{background:var(--white);border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);padding:12px;max-width:310px;margin:0 auto;border:1px solid var(--border);animation:float 6s ease-in-out infinite}
+.phone-screen{background:#ECE5DD;border-radius:22px;padding:18px 12px;min-height:420px}
+.chat-bubble{background:white;border-radius:0 12px 12px 12px;padding:10px 14px;margin-bottom:7px;font-size:12.5px;line-height:1.5;box-shadow:0 1px 2px rgba(0,0,0,0.04)}
+.chat-bubble.bot{background:#DCF8C6;border-radius:12px 0 12px 12px}
+.chat-bubble .label{font-size:10px;color:var(--warm-gray-light);margin-bottom:3px;font-family:var(--font-body);font-weight:600}
+.chat-bubble strong{font-weight:600}
+
+/* ========== STATS ========== */
+.stats-section{background:var(--teal-dark);color:white;padding:64px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+.stat-item .num{font-family:var(--font-display);font-weight:400;font-size:clamp(32px,4vw,54px);color:var(--amber)}
+.stat-item .stat-label{font-family:var(--font-body);font-size:13px;font-weight:400;opacity:.8;margin-top:4px}
+
+/* ========== HOW GRID ========== */
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.how-step{text-align:center;padding:32px 20px;border-radius:var(--radius-md);background:var(--sand);border:1px solid var(--border);transition:all var(--transition)}
+.how-step:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.how-num{width:44px;height:44px;background:var(--teal);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-body);font-weight:700;font-size:16px;margin:0 auto 14px}
+.how-step h3{font-family:var(--font-body);font-size:15px;font-weight:600;margin-bottom:6px}
+.how-step p{font-size:13px;color:var(--warm-gray)}
+
+/* ========== FEATURES ========== */
+.features-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.feature-card{padding:28px;border-radius:var(--radius-md);border:1px solid var(--border);background:var(--white);transition:all var(--transition)}
+.feature-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.feature-icon{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px}
+.feature-card h3{font-family:var(--font-body);font-size:15px;font-weight:600;margin-bottom:6px}
+.feature-card p{font-size:13px;color:var(--warm-gray);line-height:1.65}
+
+/* ========== LANG ========== */
+.lang-strip{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:32px}
+.lang-pill{background:var(--teal-light);color:var(--teal-dark);padding:7px 16px;border-radius:20px;font-family:var(--font-body);font-size:12px;font-weight:500;border:1px solid rgba(12,110,107,0.08);transition:all var(--transition)}
+.lang-pill:hover{background:var(--teal);color:white}
+
+/* ========== PARTNERS ========== */
+.partner-section{background:var(--sand)}
+.partner-cards{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.partner-card{padding:32px;border-radius:var(--radius-md);background:white;border:1px solid var(--border);transition:all var(--transition)}
+.partner-card:hover{box-shadow:var(--shadow-md)}
+.partner-card h3{font-family:var(--font-display);font-size:22px;margin-bottom:12px;color:var(--teal-dark)}
+.partner-card ul{padding-left:18px;font-size:14px;color:var(--warm-gray)}
+.partner-card ul li{margin-bottom:7px}
+.partner-card .btn{margin-top:18px}
+
+/* ========== CTA ========== */
+.cta-section{background:var(--teal);color:white;text-align:center;padding:80px 0;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;top:-40%;left:-10%;width:400px;height:400px;background:radial-gradient(circle,rgba(255,255,255,0.06) 0%,transparent 70%);border-radius:50%}
+.cta-section h2{font-family:var(--font-display);font-size:clamp(28px,4vw,44px);margin-bottom:16px;position:relative}
+.cta-section p{font-size:17px;opacity:.9;max-width:500px;margin:0 auto 32px;position:relative}
+
+/* ========== PAGE HERO ========== */
+.page-hero{padding:140px 0 80px;background:var(--warm-bg);position:relative}
+.page-hero .section-title{font-size:clamp(32px,4vw,52px);max-width:700px}
+.gov-hero{background:linear-gradient(135deg,var(--teal-dark) 0%,var(--teal) 100%);color:white}
+.gov-hero .section-label{color:var(--amber)}
+.gov-hero .section-title{color:white}
+.gov-hero .section-title em{color:var(--amber)}
+.gov-hero .section-desc{color:rgba(255,255,255,.85)}
+
+/* ========== JOURNEY ========== */
+.journey{position:relative}
+.journey::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--teal-light);transform:translateX(-50%)}
+.journey-step{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-bottom:80px;position:relative}
+.journey-step:nth-child(even) .journey-content{order:2}
+.journey-step:nth-child(even) .journey-visual{order:1}
+.journey-dot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;background:var(--teal);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-body);font-weight:700;font-size:16px;z-index:2;box-shadow:0 0 0 6px var(--teal-light)}
+.journey-content h3{font-family:var(--font-display);font-size:24px;margin-bottom:10px}
+.journey-content p{font-size:15px;color:var(--warm-gray);margin-bottom:14px}
+.journey-visual{background:var(--sand);border-radius:var(--radius-md);padding:28px;border:1px solid var(--border)}
+.journey-visual .mini-chat{background:#ECE5DD;border-radius:14px;padding:14px;max-width:280px;margin:0 auto}
+
+/* ========== TRIAGE COLORS ========== */
+.triage-colors{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.triage-color-card{padding:22px;border-radius:var(--radius-md);text-align:center;transition:transform var(--transition)}
+.triage-color-card:hover{transform:translateY(-3px)}
+.triage-color-card .color-dot{width:36px;height:36px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:16px;color:white}
+.triage-color-card h4{font-family:var(--font-body);font-size:14px;font-weight:600;margin-bottom:4px}
+.triage-color-card p{font-size:12px;color:var(--warm-gray)}
+
+/* ========== SAFETY ========== */
+.safety-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.safety-card{padding:24px;border-radius:var(--radius-md);background:var(--white);border:1px solid var(--border);border-left:3px solid var(--teal);transition:all var(--transition)}
+.safety-card:hover{box-shadow:var(--shadow-md)}
+.safety-card h4{font-family:var(--font-body);font-size:14px;font-weight:600;margin-bottom:6px}
+.safety-card p{font-size:13px;color:var(--warm-gray)}
+
+/* ========== BENEFITS ========== */
+.benefits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.benefit-card{padding:28px;border-radius:var(--radius-md);background:var(--white);border:1px solid var(--border);text-align:center;transition:all var(--transition)}
+.benefit-card:hover{box-shadow:var(--shadow-md);transform:translateY(-3px)}
+.benefit-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 14px;background:var(--teal-light)}
+.benefit-card h3{font-family:var(--font-body);font-size:15px;font-weight:600;margin-bottom:6px}
+.benefit-card p{font-size:13px;color:var(--warm-gray)}
+
+/* ========== INTEGRATION STEPS ========== */
+.integration-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.int-step{text-align:center;padding:24px 14px;position:relative}
+.int-step::after{content:'→';position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--teal);font-family:var(--font-body)}
+.int-step:last-child::after{display:none}
+.int-step-num{width:36px;height:36px;background:var(--teal-light);color:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-body);font-weight:700;font-size:14px;margin:0 auto 10px}
+.int-step h4{font-family:var(--font-body);font-size:13px;font-weight:600;margin-bottom:4px}
+.int-step p{font-size:12px;color:var(--warm-gray)}
+
+/* ========== FORMS ========== */
+.form-section{background:var(--sand)}
+.signup-form{max-width:600px;margin:0 auto;background:white;border-radius:var(--radius-md);padding:36px;border:1px solid var(--border);box-shadow:var(--shadow-md)}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-family:var(--font-body);font-size:13px;font-weight:500;margin-bottom:5px;color:var(--earth)}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:11px 14px;border:1px solid rgba(60,50,41,0.12);border-radius:var(--radius-sm);font-family:var(--font-body);font-size:14px;color:var(--earth);background:white;transition:border-color var(--transition)}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(12,110,107,0.08)}
+.form-group textarea{resize:vertical;min-height:90px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* ========== DATA CARDS ========== */
+.data-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.data-card{padding:28px;border-radius:var(--radius-md);background:var(--white);border:1px solid var(--border);transition:all var(--transition)}
+.data-card:hover{box-shadow:var(--shadow-md)}
+.data-card-icon{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px}
+.data-card h3{font-family:var(--font-body);font-size:15px;font-weight:600;margin-bottom:6px}
+.data-card p{font-size:13px;color:var(--warm-gray);line-height:1.65}
+
+/* ========== PILOT ========== */
+.pilot-section{background:var(--sand)}
+.pilot-timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pilot-phase{padding:28px;border-radius:var(--radius-md);background:white;border:1px solid var(--border);position:relative;overflow:hidden}
+.pilot-phase::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--teal)}
+.pilot-phase.phase-2::before{background:var(--amber)}
+.pilot-phase.phase-3::before{background:var(--blue)}
+.pilot-phase .phase-label{font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.pilot-phase.phase-2 .phase-label{color:var(--amber)}
+.pilot-phase.phase-3 .phase-label{color:var(--blue)}
+.pilot-phase h3{font-family:var(--font-body);font-size:16px;font-weight:600;margin-bottom:8px}
+.pilot-phase p{font-size:13px;color:var(--warm-gray);margin-bottom:10px}
+.pilot-phase ul{padding-left:16px;font-size:13px;color:var(--warm-gray)}
+.pilot-phase ul li{margin-bottom:5px}
+
+/* ========== COMPLIANCE ========== */
+.compliance-strip{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:40px}
+.compliance-badge{display:flex;align-items:center;gap:6px;background:var(--teal-light);padding:8px 16px;border-radius:20px;font-family:var(--font-body);font-size:12px;font-weight:500;color:var(--teal-dark);border:1px solid rgba(12,110,107,0.08)}
+
+/* ========== STORY ========== */
+.story-section{max-width:800px;margin:0 auto}
+.story-section p{font-size:17px;color:var(--warm-gray);margin-bottom:24px;line-height:1.85}
+.story-section p:first-of-type::first-letter{font-family:var(--font-display);font-size:58px;color:var(--teal);float:left;line-height:1;margin-right:8px;margin-top:4px}
+
+/* ========== VALUES ========== */
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.value-card{padding:28px;border-radius:var(--radius-md);background:var(--white);border:1px solid var(--border);text-align:center;transition:all var(--transition)}
+.value-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.value-icon{font-size:30px;margin-bottom:12px}
+.value-card h3{font-family:var(--font-body);font-size:15px;font-weight:600;margin-bottom:6px}
+.value-card p{font-size:13px;color:var(--warm-gray)}
+
+/* ========== TEAM ========== */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.team-card{text-align:center;padding:28px 20px;border-radius:var(--radius-md);background:var(--white);border:1px solid var(--border);transition:all var(--transition)}
+.team-card:hover{box-shadow:var(--shadow-md)}
+.team-avatar{width:72px;height:72px;border-radius:50%;background:var(--teal-light);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--teal);font-family:var(--font-body);font-weight:700}
+.team-card h3{font-family:var(--font-body);font-size:15px;font-weight:600;margin-bottom:3px}
+.team-card .role{font-family:var(--font-body);font-size:12px;color:var(--teal);font-weight:500}
+.team-card p{font-size:12px;color:var(--warm-gray);margin-top:8px}
+
+/* ========== TIMELINE ========== */
+.timeline{position:relative;padding-left:36px}
+.timeline::before{content:'';position:absolute;left:12px;top:0;bottom:0;width:2px;background:var(--teal-light)}
+.timeline-item{margin-bottom:32px;position:relative}
+.timeline-item::before{content:'';position:absolute;left:-30px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--teal);border:2px solid var(--teal-light)}
+.timeline-item .date{font-family:var(--font-body);font-size:12px;font-weight:600;color:var(--teal);margin-bottom:3px}
+.timeline-item h4{font-family:var(--font-body);font-size:15px;font-weight:600;margin-bottom:3px}
+.timeline-item p{font-size:13px;color:var(--warm-gray)}
+
+/* ========== CONTACT ========== */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.contact-method{display:flex;gap:14px;padding:20px;border-radius:var(--radius-md);background:var(--sand);border:1px solid var(--border);margin-bottom:14px;transition:all var(--transition)}
+.contact-method:hover{box-shadow:var(--shadow-sm);border-color:var(--teal)}
+.contact-icon{width:44px;height:44px;border-radius:11px;background:var(--teal-light);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+
+/* ========== FOOTER ========== */
+footer{background:var(--earth);color:rgba(255,255,255,.6);padding:56px 0 28px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:36px}
+.footer-brand{font-family:var(--font-body);font-weight:700;font-size:18px;color:white;margin-bottom:12px;letter-spacing:.03em}
+.footer-desc{font-size:13px;line-height:1.7}
+footer h4{font-family:var(--font-body);font-size:12px;font-weight:600;color:white;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+footer a{color:rgba(255,255,255,.6);font-size:13px;display:block;margin-bottom:8px;transition:color var(--transition)}
+footer a:hover{color:white}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;font-size:12px;display:flex;justify-content:space-between;align-items:center}
+
+/* ========== RESPONSIVE ========== */
+@media(max-width:1024px){.journey-step{grid-template-columns:1fr;gap:20px}.journey::before,.journey-dot{display:none}.journey-step:nth-child(even) .journey-content{order:1}.journey-step:nth-child(even) .journey-visual{order:2}.data-cards{grid-template-columns:1fr 1fr}.pilot-timeline{grid-template-columns:1fr}.team-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr;text-align:center}.hero p.lead{margin:0 auto 36px}.hero-ctas{justify-content:center}.hero-visual{display:none}.how-grid{grid-template-columns:1fr 1fr}.stats-grid{grid-template-columns:1fr 1fr;gap:32px}.features-grid{grid-template-columns:1fr}.partner-cards{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.nav-links{display:none}.nav-links.open{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:var(--warm-bg);padding:20px 32px;gap:4px;box-shadow:var(--shadow-md);border-bottom:1px solid var(--border)}.nav-links.open a{padding:12px 16px;width:100%;border-radius:8px}.nav-toggle{display:flex}.benefits-grid{grid-template-columns:1fr 1fr}.safety-grid{grid-template-columns:1fr}.triage-colors{grid-template-columns:1fr 1fr}.contact-grid{grid-template-columns:1fr}.integration-steps{grid-template-columns:1fr 1fr}.int-step::after{display:none}.values-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.how-grid,.stats-grid,.benefits-grid,.triage-colors,.integration-steps,.data-cards{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.footer-bottom{flex-direction:column;gap:8px;text-align:center}.team-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<svg style="display:none">
+  <symbol id="bizusizo-logo" viewBox="0 0 36 36">
+    <circle cx="18" cy="18" r="17" fill="none" stroke="#0C6E6B" stroke-width="2"/>
+    <path d="M18 8 L18 28 M11 18 L25 18 M13 12 L23 12 M13 24 L23 24" stroke="#0C6E6B" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="18" cy="18" r="4" fill="#D4873E" opacity="0.9"/>
+  </symbol>
+</svg>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <svg class="logo-icon" width="36" height="36"><use href="#bizusizo-logo"/></svg>
+      <span class="logo-text">BIZUSIZO</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="active">Home</a>
+      <a href="how.html">How it works</a>
+      <a href="clinics.html">For clinics</a>
+      <a href="government.html">For government</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="faq.html">FAQ</a>
+      <a href="https://wa.me/27786120775?text=Hi" class="nav-cta" target="_blank">Try on WhatsApp</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="fade-up">
+        <div class="hero-badge"><span class="dot"></span> Pilot-ready in Tshwane · NHI Aligned</div>
+        <h1>The right care, in your language, <em>without the 5-hour wait</em></h1>
+        <p class="lead">Patients get triaged before they arrive. Nurses get their time back. Clinics stop drowning in queues. All through WhatsApp, in all 11 official languages — no app to download.</p>
+        <div class="hero-ctas">
+          <a href="https://wa.me/27786120775?text=Hi" class="btn btn-primary" target="_blank">Try it now on WhatsApp ↗</a>
+          <a class="btn btn-outline" href="how.html">See how it works</a>
+        </div>
+      </div>
+      <div class="hero-visual fade-up delay-2">
+        <div class="phone-mockup">
+          <div class="phone-screen">
+            <div class="chat-bubble bot"><div class="label">BIZUSIZO</div>Welcome! Choose your language:<br><strong>1.</strong> English<br><strong>2.</strong> isiZulu<br><strong>3.</strong> isiXhosa<br><strong>4.</strong> Afrikaans</div>
+            <div class="chat-bubble"><strong>2</strong></div>
+            <div class="chat-bubble bot"><div class="label">BIZUSIZO</div>✅ Ulimi lusetelwe ku <strong>isiZulu</strong></div>
+            <div class="chat-bubble bot">Yini inkinga yakho enkulu namuhla?<br><br><strong>1.</strong> 🫁 Izinkinga zokuphefumula<br><strong>5.</strong> 🤒 Imfiva / Umkhuhlane<br><strong>13.</strong> 👤 Khuluma nomuntu</div>
+            <div class="chat-bubble"><strong>1</strong></div>
+            <div class="chat-bubble bot" style="background:#FFE0E0;border-left:3px solid var(--red)">🔴 <strong>IBOMVU — ISIMO ESIPHUTHUMAYO</strong><br>Shaya <strong>10177</strong> ucele i-ambulensi MANJE.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE PROBLEM -->
+  <section class="section">
+    <div class="container">
+      <div style="max-width:800px;margin:0 auto;text-align:center">
+        <div class="section-label" style="text-align:center">The problem</div>
+        <div class="section-title" style="text-align:center;max-width:650px;margin:0 auto 24px">49 million South Africans depend on <em>3,900 clinics</em></div>
+        <p style="font-size:17px;color:var(--warm-gray);line-height:1.85;max-width:600px;margin:0 auto 40px">Patients wait 3 to 5 hours for a 7-minute consultation. Up to 70% of daily queues are stable patients collecting chronic medication refills. Nurses are overwhelmed. The system isn't short of care — it's short of a way to evaluate and route demand before physical arrival.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px;margin:0 auto">
+        <div style="text-align:center;padding:28px 20px;border-radius:var(--radius-md);background:var(--red-light);border:1px solid rgba(192,57,43,0.1)">
+          <div style="font-family:var(--font-display);font-size:42px;color:var(--red);margin-bottom:8px">3-5hrs</div>
+          <p style="font-size:14px;color:var(--warm-gray);font-weight:500">Average wait time at a public clinic</p>
+        </div>
+        <div style="text-align:center;padding:28px 20px;border-radius:var(--radius-md);background:var(--amber-light);border:1px solid rgba(212,135,62,0.1)">
+          <div style="font-family:var(--font-display);font-size:42px;color:var(--amber);margin-bottom:8px">70%</div>
+          <p style="font-size:14px;color:var(--warm-gray);font-weight:500">Of queues are chronic medication refills</p>
+        </div>
+        <div style="text-align:center;padding:28px 20px;border-radius:var(--radius-md);background:var(--blue-light);border:1px solid rgba(26,82,118,0.1)">
+          <div style="font-family:var(--font-display);font-size:42px;color:var(--blue);margin-bottom:8px">7min</div>
+          <p style="font-size:14px;color:var(--warm-gray);font-weight:500">Average consultation after hours of waiting</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT HELPS — benefit-framed -->
+  <section class="section" style="background:var(--sand)">
+    <div class="container">
+      <div class="section-label">How BIZUSIZO helps</div>
+      <div class="section-title">Patients arrive sorted. <em>Nurses get time back.</em></div>
+      <div class="section-desc">Patients triage themselves before arriving — through WhatsApp, a kiosk tablet, or reception — so the queue is already structured when the clinic opens.</div>
+      <div class="how-grid">
+        <div class="how-step fade-up"><div class="how-num">1</div><h3>Know your urgency before you arrive</h3><p>Describe symptoms in your language on WhatsApp. In minutes, you'll know whether to rush to ER, visit today, or schedule a routine appointment.</p></div>
+        <div class="how-step fade-up delay-1"><div class="how-num">2</div><h3>Skip the queue if you're collecting meds</h3><p>Stable chronic patients are fast-tracked straight to the chronic care stream — no sitting in a 5-hour general queue for a medication refill.</p></div>
+        <div class="how-step fade-up delay-2"><div class="how-num">3</div><h3>Nurses see who's coming — and how urgent</h3><p>The clinic dashboard shows pre-triaged patients in 6 streams. Nurses confirm, adjust, or escalate — they always have the final word.</p></div>
+        <div class="how-step fade-up delay-3"><div class="how-num">4</div><h3>Follow-up that actually happens</h3><p>48 hours later, we check in. If you're worse, you're re-triaged and escalated immediately. No patient falls through the cracks.</p></div>
+      </div>
+      <div style="text-align:center;margin-top:36px"><a class="btn btn-outline btn-sm" href="how.html">See the full walkthrough →</a></div>
+    </div>
+  </section>
+
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item fade-up"><div class="num">70%</div><div class="stat-label">Of clinic queues are routine refills — we fast-track them</div></div>
+        <div class="stat-item fade-up delay-1"><div class="num">11</div><div class="stat-label">Languages — healthcare in the one you think in</div></div>
+        <div class="stat-item fade-up delay-2"><div class="num">3.3%</div><div class="stat-label">Under-triage rate — zero RED emergencies missed</div></div>
+        <div class="stat-item fade-up delay-3"><div class="num">0</div><div class="stat-label">Apps to download — just send "Hi" on WhatsApp</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--sand)">
+    <div class="container">
+      <div class="section-label">Why it works</div>
+      <div class="section-title">Built around how clinics <em>actually operate</em></div>
+      <div class="section-desc">BIZUSIZO isn't a chatbot bolted onto a broken system. It's structured patient streaming — designed with the Department of Health's clinic flow model.</div>
+      <div class="features-grid">
+        <div class="feature-card fade-up"><div class="feature-icon" style="background:var(--teal-light)">🏥</div><h3>Shorter queues, calmer clinics</h3><p>6 patient streams match how PHC clinics actually work — emergency, acute, maternal/child, chronic, general, preventative. Patients arrive sorted. Staff aren't scrambling.</p></div>
+        <div class="feature-card fade-up delay-1"><div class="feature-icon" style="background:var(--red-light)">🚨</div><h3>No emergency is ever missed</h3><p>A deterministic rules engine catches emergencies instantly — before AI even runs. Nurses review every classification and can override. RED is never downgraded.</p></div>
+        <div class="feature-card fade-up delay-2"><div class="feature-icon" style="background:var(--amber-light)">📱</div><h3>Everyone can access it</h3><p>WhatsApp for those with smartphones. A kiosk tablet at the clinic entrance for those without. Walk-in registration for everyone else. No one is excluded.</p></div>
+        <div class="feature-card fade-up delay-3"><div class="feature-icon" style="background:var(--blue-light)">💊</div><h3>Chronic patients stop clogging acute queues</h3><p>Stable chronic patients bypass full triage and go straight to the medication stream. That's up to 70% of the daily queue — freed up for patients who actually need a consultation.</p></div>
+        <div class="feature-card fade-up"><div class="feature-icon" style="background:#F0E8FE">🏨</div><h3>Referrals that follow the patient</h3><p>One tap generates a digital referral letter sent directly to the patient's WhatsApp. The receiving hospital can look it up on the dashboard. No lost paperwork.</p></div>
+        <div class="feature-card fade-up delay-1"><div class="feature-icon" style="background:var(--teal-light)">🌍</div><h3>Healthcare in the language you think in</h3><p>isiZulu, isiXhosa, Afrikaans, Sesotho, Sepedi, Setswana, Xitsonga, siSwati, Tshivenda, isiNdebele, and English. Code-switching and township terminology understood.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="text-align:center">
+    <div class="container">
+      <div class="section-label" style="text-align:center">Multilingual by design</div>
+      <div class="section-title" style="text-align:center;max-width:600px;margin:0 auto 16px">Healthcare in the language<br><em>you think in</em></div>
+      <p class="section-desc" style="text-align:center;max-width:500px;margin:0 auto 32px">84% of South Africans rely on public healthcare. Language should never be a barrier to understanding your own health.</p>
+      <div class="lang-strip">
+        <span class="lang-pill">English</span><span class="lang-pill">isiZulu</span><span class="lang-pill">isiXhosa</span><span class="lang-pill">Afrikaans</span><span class="lang-pill">Sepedi</span><span class="lang-pill">Setswana</span><span class="lang-pill">Sesotho</span><span class="lang-pill">Xitsonga</span><span class="lang-pill">siSwati</span><span class="lang-pill">Tshivenda</span><span class="lang-pill">isiNdebele</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section partner-section">
+    <div class="container">
+      <div class="section-label">Who it's for</div>
+      <div class="section-title">Whether you run a clinic or a province — <em>this changes your day</em></div>
+      <div class="section-desc">BIZUSIZO is free during our pilot phase. No hardware, no IT team needed. We set everything up.</div>
+      <div class="partner-cards">
+        <div class="partner-card fade-up">
+          <h3>🏥 For clinics & hospitals</h3>
+          <ul><li>Patients arrive pre-triaged — your morning queue is already sorted</li><li>Up to 70% of chronic refill patients fast-tracked out of the general queue</li><li>Nurses get a dashboard that shows who's waiting, how urgent, and for how long</li><li>48-hour follow-up data tells you whether patients actually improved</li></ul>
+          <a class="btn btn-outline btn-sm" href="clinics.html">See what changes for your clinic →</a>
+        </div>
+        <div class="partner-card fade-up delay-1">
+          <h3>🏛️ For Department of Health</h3>
+          <ul><li>Operationalises NHI Act mandates you're already required to deliver</li><li>Real-time population health data — spot outbreaks in hours, not weeks</li><li>FHIR-compliant feeds ready for DHIS2 — no custom integration needed</li><li>Evidence-based: 120-vignette validation, 3.3% under-triage, zero RED emergencies missed</li></ul>
+          <a class="btn btn-outline btn-sm" href="government.html">See the pilot proposal →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISION CALLOUT -->
+  <section class="section" style="background:var(--teal-dark);color:white;position:relative;overflow:hidden">
+    <div style="position:absolute;top:-20%;right:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(212,135,62,0.08) 0%,transparent 70%);border-radius:50%"></div>
+    <div class="container" style="position:relative;z-index:1">
+      <div style="max-width:800px;margin:0 auto;text-align:center">
+        <div class="section-label" style="text-align:center;color:var(--amber)">Our vision</div>
+        <div class="section-title" style="text-align:center;color:white;margin-bottom:24px">The South Africa <em style="color:var(--amber)">we're building towards</em></div>
+        <p style="font-size:17px;color:rgba(255,255,255,0.85);line-height:1.85;margin-bottom:32px">We see a future where no South African waits 5 hours for a 7-minute consultation. Where a gogo in Limpopo receives the same quality of triage guidance as someone in Sandton. Where 11 languages are not a barrier — they are a bridge. Where stable chronic patients collect medication at a 24/7 smart locker instead of spending a day at the clinic.</p>
+        <p style="font-family:var(--font-display);font-size:20px;font-style:italic;color:rgba(255,255,255,0.9);line-height:1.6;max-width:640px;margin:0 auto 24px">"When I joined Berkeley, my intention was to improve access to care — I just didn't know how yet. Then a conversation with one of my co-founders sparked an idea, and BIZUSIZO was born."</p>
+        <p style="font-size:13px;font-weight:600;color:var(--amber)">— Bongekile Nkosi, Founder &amp; MPH, UC Berkeley</p>
+        <div style="margin-top:32px"><a href="about.html" class="btn btn-outline" style="border-color:rgba(255,255,255,0.3);color:white">Read our full story →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRIAGE COLOUR STRIP -->
+  <section class="section" style="padding:64px 0">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:32px">
+        <div class="section-label" style="text-align:center">SATS-aligned triage</div>
+        <div class="section-title" style="text-align:center;max-width:500px;margin:0 auto">Four colours of <em>urgency</em></div>
+      </div>
+      <div class="triage-colors" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:800px;margin:0 auto">
+        <div class="triage-color-card fade-up" style="background:var(--red-light);padding:22px;border-radius:var(--radius-md);text-align:center"><div style="width:36px;height:36px;border-radius:50%;background:var(--red);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:16px;color:white">!</div><h4 style="font-family:var(--font-body);font-size:14px;font-weight:600;margin-bottom:4px;color:var(--red)">RED</h4><p style="font-size:12px;color:var(--warm-gray)">Emergency — Call 10177</p></div>
+        <div class="triage-color-card fade-up delay-1" style="background:var(--orange-light);padding:22px;border-radius:var(--radius-md);text-align:center"><div style="width:36px;height:36px;border-radius:50%;background:var(--orange);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:16px;color:white">!</div><h4 style="font-family:var(--font-body);font-size:14px;font-weight:600;margin-bottom:4px;color:var(--orange)">ORANGE</h4><p style="font-size:12px;color:var(--warm-gray)">Very urgent — Go to ER now</p></div>
+        <div class="triage-color-card fade-up delay-2" style="background:var(--yellow-light);padding:22px;border-radius:var(--radius-md);text-align:center"><div style="width:36px;height:36px;border-radius:50%;background:var(--yellow);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--earth)">▲</div><h4 style="font-family:var(--font-body);font-size:14px;font-weight:600;margin-bottom:4px;color:#B7950B">YELLOW</h4><p style="font-size:12px;color:var(--warm-gray)">Urgent — Visit clinic today</p></div>
+        <div class="triage-color-card fade-up delay-3" style="background:var(--teal-light);padding:22px;border-radius:var(--radius-md);text-align:center"><div style="width:36px;height:36px;border-radius:50%;background:var(--teal);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:16px;color:white">✓</div><h4 style="font-family:var(--font-body);font-size:14px;font-weight:600;margin-bottom:4px;color:var(--teal)">GREEN</h4><p style="font-size:12px;color:var(--warm-gray)">Routine — Schedule visit</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPLIANCE TRUST STRIP -->
+  <section style="background:var(--sand);padding:48px 0">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:20px"><div class="section-label" style="text-align:center">Trusted &amp; compliant</div></div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+        <div style="display:flex;align-items:center;gap:6px;background:var(--teal-light);padding:8px 16px;border-radius:20px;font-family:var(--font-body);font-size:12px;font-weight:500;color:var(--teal-dark);border:1px solid rgba(12,110,107,0.08)">✅ POPIA compliant</div>
+        <div style="display:flex;align-items:center;gap:6px;background:var(--teal-light);padding:8px 16px;border-radius:20px;font-family:var(--font-body);font-size:12px;font-weight:500;color:var(--teal-dark);border:1px solid rgba(12,110,107,0.08)">✅ NHI Act aligned</div>
+        <div style="display:flex;align-items:center;gap:6px;background:var(--teal-light);padding:8px 16px;border-radius:20px;font-family:var(--font-body);font-size:12px;font-weight:500;color:var(--teal-dark);border:1px solid rgba(12,110,107,0.08)">✅ SATS clinical framework</div>
+        <div style="display:flex;align-items:center;gap:6px;background:var(--teal-light);padding:8px 16px;border-radius:20px;font-family:var(--font-body);font-size:12px;font-weight:500;color:var(--teal-dark);border:1px solid rgba(12,110,107,0.08)">✅ FHIR-compliant data</div>
+        <div style="display:flex;align-items:center;gap:6px;background:var(--teal-light);padding:8px 16px;border-radius:20px;font-family:var(--font-body);font-size:12px;font-weight:500;color:var(--teal-dark);border:1px solid rgba(12,110,107,0.08)">✅ SHA-256 patient data hashing</div>
+        <div style="display:flex;align-items:center;gap:6px;background:var(--teal-light);padding:8px 16px;border-radius:20px;font-family:var(--font-body);font-size:12px;font-weight:500;color:var(--teal-dark);border:1px solid rgba(12,110,107,0.08)">✅ Human-in-the-loop for RED cases</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <h2>Try BIZUSIZO now</h2>
+      <p>It takes less than 3 minutes. No download needed. Just send us a message on WhatsApp.</p>
+      <a href="https://wa.me/27786120775?text=Hi" class="btn btn-white" target="_blank">Open WhatsApp ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-brand">BIZUSIZO</div><p class="footer-desc">Smart healthcare triage for South Africa. Available 24/7 on WhatsApp in all 11 official languages.</p></div>
+      <div><h4>Platform</h4><a href="how.html">How it works</a><a href="clinics.html">For clinics</a><a href="government.html">For government</a><a href="about.html">About us</a><a href="faq.html">FAQ</a></div>
+      <div><h4>Contact</h4><a href="mailto:info@bizusizo.co.za">info@bizusizo.co.za</a><a href="https://wa.me/27786120775" target="_blank">WhatsApp</a><a href="contact.html">Contact form</a></div>
+      <div><h4>Emergency</h4><a href="tel:10177" style="color:var(--red)">Ambulance: 10177</a><a href="tel:0841240" style="color:var(--red)">ER24: 084 124</a><a href="tel:08005675670">SADAG: 0800 567 567</a></div>
+    </div>
+    <div class="footer-bottom"><span>&copy; 2026 BIZUSIZO. All rights reserved.</span><span>POPIA Compliant &middot; SATS Aligned &middot; NHI Aligned</span></div>
+  </div>
+</footer>
+
+<script>
+function toggleMobileMenu(){document.getElementById('navLinks').classList.toggle('open');document.getElementById('navToggle').classList.toggle('open')}
+window.addEventListener('scroll',function(){document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40)});
+function submitClinicForm(btn){var f=btn.closest('.signup-form');var i=f.querySelectorAll('[required]');var v=true;i.forEach(function(x){if(!x.value.trim()){x.style.borderColor='var(--red)';v=false}else{x.style.borderColor=''}});if(!v)return;btn.textContent='Sent! We\'ll be in touch \u2713';btn.style.background='var(--teal-dark)';btn.disabled=true}
+function submitContactForm(btn){var f=btn.closest('.signup-form');var i=f.querySelectorAll('[required]');var v=true;i.forEach(function(x){if(!x.value.trim()){x.style.borderColor='var(--red)';v=false}else{x.style.borderColor=''}});if(!v)return;btn.textContent='Sent! We\'ll be in touch \u2713';btn.style.background='var(--teal-dark)';btn.disabled=true}
+</script>
+<script src="/bizusizo-chat.js"></script>
+</body>
+</html>
