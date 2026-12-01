@@ -429,17 +429,17 @@
 
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
-        addMessage(err.error || 'Something went wrong. Please try hello@bizusizo.co.za.', 'error');
+        addMessage(err.error || 'Something went wrong. Please try bongekilenkosi@berkeley.edu.', 'error');
       } else {
         const data = await res.json();
-        const reply = data.reply || 'I did not get a response. Please contact hello@bizusizo.co.za.';
+        const reply = data.reply || 'I did not get a response. Please contact bongekilenkosi@berkeley.edu.';
         addMessage(reply, 'bot');
         history.push({ role: 'assistant', content: reply });
         showQuickReplies();
       }
     } catch (e) {
       removeTyping();
-      addMessage('Could not connect. Please check your connection or contact hello@bizusizo.co.za.', 'error');
+      addMessage('Could not connect. Please check your connection or contact bongekilenkosi@berkeley.edu.', 'error');
     } finally {
       isTyping = false;
       sendBtn.disabled = false;

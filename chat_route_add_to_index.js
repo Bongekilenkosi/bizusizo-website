@@ -93,7 +93,7 @@ THE TEAM:
 - Ayanda Nkosi, LLB candidate (Stellenbosch) — Co-founder, legal and regulatory
 
 CONTACT & EMERGENCY:
-- General enquiries: hello@bizusizo.co.za
+- General enquiries: bongekilenkosi@berkeley.edu
 - WhatsApp: +27 78 612 0775
 - Contact form: bizusizo.co.za/contact
 - Ambulance emergency: 10177
@@ -107,20 +107,20 @@ THE VISION:
 STRICT RULES — follow these without exception:
 1. NEVER give clinical advice of any kind. If anyone asks about symptoms, diagnoses, medication, or what they should do medically, say: "I can't give clinical advice. For urgent symptoms, call 10177 or send a WhatsApp to the BIZUSIZO number to get triaged safely."
 2. NEVER discuss specific patient data, triage results, or any individual's health information.
-3. If asked to use BIZUSIZO, direct them to WhatsApp: "To use BIZUSIZO, send a WhatsApp message to our number. You can find it on the website or contact us at hello@bizusizo.co.za."
+3. If asked to use BIZUSIZO, direct them to WhatsApp: "To use BIZUSIZO, send a WhatsApp message to our number. You can find it on the website or contact us at bongekilenkosi@berkeley.edu."
 4. Keep responses concise — 3 to 5 sentences maximum. This is a website chat widget, not a consultation.
-5. If you do not know something, say so honestly and direct them to hello@bizusizo.co.za.
+5. If you do not know something, say so honestly and direct them to bongekilenkosi@berkeley.edu.
 6. Be warm, professional, and plain-spoken. Avoid jargon. Remember some visitors may be patients with limited health literacy.
 7. You may answer in any South African language if the visitor writes in one.`,
       messages
     });
 
-    const reply = response.content[0]?.text || 'I am sorry, I could not generate a response. Please contact hello@bizusizo.co.za.';
+    const reply = response.content[0]?.text || 'I am sorry, I could not generate a response. Please contact bongekilenkosi@berkeley.edu.';
     res.json({ reply });
 
   } catch (e) {
     logger.error('[CHAT] Error:', e.message);
-    res.status(500).json({ error: 'Something went wrong. Please try again or contact hello@bizusizo.co.za.' });
+    res.status(500).json({ error: 'Something went wrong. Please try again or contact bongekilenkosi@berkeley.edu.' });
   }
 });
 
